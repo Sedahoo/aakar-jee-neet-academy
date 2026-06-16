@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#4f46e5" />
+
+  <title>Aakar JEE & NEET Academy, Indore — IIT-JEE & NEET Specialists</title>
+  <meta name="description" content="Indore's result-focused JEE & NEET coaching. Ex-Kota faculty, weekly tests, 1-on-1 mentoring. 180+ selections in 2025. Book a free demo lecture + aptitude test." />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Aakar JEE & NEET Academy, Indore" />
+  <meta property="og:description" content="Crack JEE & NEET with Indore's result-focused faculty. Ex-Kota teachers, weekly AITS, 1-on-1 mentoring. Free demo + aptitude test." />
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50:  '#eef2ff', 100: '#e0e7ff', 200: '#c7d2fe', 300: '#a5b4fc',
+              400: '#818cf8', 500: '#6366f1', 600: '#4f46e5', 700: '#4338ca',
+              800: '#3730a3', 900: '#312e81'
+            },
+            amber: { 300: '#fcd34d', 400: '#fbbf24', 500: '#f59e0b', 600: '#d97706' },
+            ink: '#08080c'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif']
+          },
+          borderRadius: { '4xl': '2rem', '5xl': '2.75rem' },
+          keyframes: {
+            'float':     { '0%,100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-18px)' } },
+            'float-slow':{ '0%,100%': { transform: 'translateY(0) translateX(0)' }, '50%': { transform: 'translateY(-24px) translateX(12px)' } },
+            'aurora':    { '0%,100%': { transform: 'translate(0,0) scale(1)' }, '33%': { transform: 'translate(6%,-8%) scale(1.12)' }, '66%': { transform: 'translate(-7%,5%) scale(0.95)' } },
+            'shine':     { '0%': { backgroundPosition: '200% center' }, '100%': { backgroundPosition: '-200% center' } },
+            'marquee':   { '0%': { transform: 'translateX(0)' }, '100%': { transform: 'translateX(-50%)' } },
+            'grow-bar':  { '0%': { transform: 'scaleY(0)' }, '100%': { transform: 'scaleY(1)' } },
+            'spin-slow': { '0%': { transform: 'rotate(0deg)' }, '100%': { transform: 'rotate(360deg)' } }
+          },
+          animation: {
+            'float': 'float 7s ease-in-out infinite',
+            'float-slow': 'float-slow 11s ease-in-out infinite',
+            'aurora': 'aurora 18s ease-in-out infinite',
+            'shine': 'shine 7s linear infinite',
+            'marquee': 'marquee 40s linear infinite',
+            'grow-bar': 'grow-bar 1s cubic-bezier(.16,1,.3,1) both',
+            'spin-slow': 'spin-slow 30s linear infinite'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html, body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+    body { background:#08080c; }
+
+    .glass {
+      background: rgba(255,255,255,0.07);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid rgba(255,255,255,0.11);
+    }
+    .glass-card {
+      background: linear-gradient(160deg, rgba(255,255,255,0.10), rgba(255,255,255,0.025));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,0.10);
+    }
+
+    .text-gradient {
+      background: linear-gradient(100deg,#a5b4fc 0%,#6366f1 28%,#8b5cf6 60%,#fbbf24 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent; color: transparent;
+      animation: shine 7s linear infinite;
+    }
+
+    .blob { position:absolute; border-radius:9999px; filter: blur(70px); opacity:.5; pointer-events:none; }
+
+    .grad-border { position:relative; }
+    .grad-border::before {
+      content:''; position:absolute; inset:0; border-radius:inherit; padding:1px;
+      background: linear-gradient(140deg, rgba(129,140,248,.7), rgba(251,191,36,.35), rgba(255,255,255,.05));
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude; pointer-events:none;
+    }
+
+    .reveal { opacity:0; transform: translateY(30px); transition: opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1); }
+    .reveal.in { opacity:1; transform:none; }
+    [data-delay="1"]{ transition-delay:.08s } [data-delay="2"]{ transition-delay:.16s }
+    [data-delay="3"]{ transition-delay:.24s } [data-delay="4"]{ transition-delay:.32s }
+    [data-delay="5"]{ transition-delay:.40s }
+
+    .marquee-track { display:flex; width:max-content; animation: marquee 40s linear infinite; }
+    .marquee-mask { -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+
+    .btn-primary { position:relative; overflow:hidden; box-shadow: 0 10px 30px -8px rgba(79,70,229,.6), inset 0 1px 0 rgba(255,255,255,.35); }
+    .btn-primary::after { content:''; position:absolute; top:0; left:-120%; width:60%; height:100%;
+      background: linear-gradient(110deg, transparent, rgba(255,255,255,.5), transparent); transform: skewX(-20deg); transition:left .7s; }
+    .btn-primary:hover::after { left:140%; }
+
+    .card-hover { transition: transform .5s cubic-bezier(.16,1,.3,1), box-shadow .5s; }
+    .card-hover:hover { transform: translateY(-8px); }
+
+    .faq-body { max-height:0; overflow:hidden; transition: max-height .5s cubic-bezier(.16,1,.3,1); }
+    .faq-item.open .faq-body { max-height: 320px; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+
+    .noise::before { content:''; position:fixed; inset:0; z-index:1; pointer-events:none; opacity:.035;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+    ::selection { background: rgba(129,140,248,.35); }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .reveal { opacity:1; transform:none; }
+    }
+  </style>
+</head>
+
+<body class="font-sans text-white antialiased noise overflow-x-hidden bg-ink">
+
+  <!-- ===================== SVG ICON SPRITE ===================== -->
+  <svg width="0" height="0" class="hidden" aria-hidden="true">
+    <!-- brand logomark: atom (science) -->
+    <symbol id="ic-logo" viewBox="0 0 24 24">
+      <g fill="none" stroke="#fff" stroke-width="1.5">
+        <ellipse cx="12" cy="12" rx="9" ry="3.9"/>
+        <ellipse cx="12" cy="12" rx="9" ry="3.9" transform="rotate(60 12 12)"/>
+        <ellipse cx="12" cy="12" rx="9" ry="3.9" transform="rotate(120 12 12)"/>
+      </g>
+      <circle cx="12" cy="12" r="2.1" fill="#fcd34d"/>
+    </symbol>
+    <!-- stroke icons -->
+    <symbol id="ic-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+    <symbol id="ic-pulse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></symbol>
+    <symbol id="ic-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></symbol>
+    <symbol id="ic-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="m6.08 9.5-3.49 1.59a1 1 0 0 0 0 1.81l8.58 3.91a2 2 0 0 0 1.66 0l8.59-3.9a1 1 0 0 0 0-1.83L17.92 9.5"/><path d="m6.08 14.5-3.49 1.59a1 1 0 0 0 0 1.81l8.58 3.91a2 2 0 0 0 1.66 0l8.59-3.9a1 1 0 0 0 0-1.83l-3.43-1.56"/></symbol>
+    <symbol id="ic-flask" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></symbol>
+    <symbol id="ic-monitor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></symbol>
+    <symbol id="ic-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></symbol>
+    <symbol id="ic-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></symbol>
+    <symbol id="ic-user-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></symbol>
+    <symbol id="ic-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
+    <symbol id="ic-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="ic-phone-report" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/><path d="M9 7h6"/><path d="M9 11h4"/></symbol>
+    <symbol id="ic-clipboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></symbol>
+    <symbol id="ic-message" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z"/></symbol>
+    <symbol id="ic-award" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></symbol>
+    <symbol id="ic-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+    <symbol id="ic-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="ic-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+    <symbol id="ic-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+    <symbol id="ic-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 7l5 5-5 5M6 12h12"/></symbol>
+    <symbol id="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></symbol>
+    <!-- filled glyphs -->
+    <symbol id="ic-star" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.9 21l1.2-6.8-5-4.9 6.9-1z"/></symbol>
+    <symbol id="ic-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></symbol>
+    <symbol id="ic-facebook" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></symbol>
+    <symbol id="ic-youtube" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6z"/></symbol>
+    <symbol id="ic-whatsapp" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 0 1 8.413 3.488 11.82 11.82 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 0 0 1.51 5.26l-.999 3.648 3.978-.607zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.71.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></symbol>
+  </svg>
+
+  <!-- ===================== NAV ===================== -->
+  <header id="nav" class="fixed inset-x-0 top-0 z-50 transition-all duration-500">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <nav class="mt-3 flex items-center justify-between rounded-full glass px-4 py-2.5 sm:px-5 transition-all duration-500">
+        <a href="#top" class="flex items-center gap-2.5">
+          <span class="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-brand-500 to-brand-800 p-1.5 shadow-lg shadow-brand-600/40">
+            <svg class="h-full w-full"><use href="#ic-logo"/></svg>
+          </span>
+          <span class="leading-tight">
+            <span class="block font-display text-sm font-bold tracking-tight">Aakar Academy</span>
+            <span class="hidden text-[10px] font-medium uppercase tracking-[0.18em] text-brand-200/80 sm:block">Indore · JEE & NEET</span>
+          </span>
+        </a>
+
+        <div class="hidden items-center gap-1 md:flex">
+          <a href="#courses"  class="rounded-full px-3.5 py-2 text-sm font-medium text-white/70 transition hover:bg-white/10 hover:text-white">Courses</a>
+          <a href="#results"  class="rounded-full px-3.5 py-2 text-sm font-medium text-white/70 transition hover:bg-white/10 hover:text-white">Results</a>
+          <a href="#pricing"  class="rounded-full px-3.5 py-2 text-sm font-medium text-white/70 transition hover:bg-white/10 hover:text-white">Fees</a>
+          <a href="#reviews"  class="rounded-full px-3.5 py-2 text-sm font-medium text-white/70 transition hover:bg-white/10 hover:text-white">Reviews</a>
+          <a href="#faq"      class="rounded-full px-3.5 py-2 text-sm font-medium text-white/70 transition hover:bg-white/10 hover:text-white">FAQ</a>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <a href="tel:+917389921010" class="hidden rounded-full px-4 py-2 text-sm font-semibold text-white/80 transition hover:text-white sm:block">Call</a>
+          <a href="https://wa.me/917389921010?text=Hi%2C%20I%20want%20to%20book%20the%20free%20demo%20lecture%20%2B%20aptitude%20test%20for%20JEE%2FNEET.%20Please%20share%20slots."
+             class="btn-primary inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-brand-500 to-brand-600 px-4 py-2 text-sm font-semibold sm:px-5">
+            <svg class="h-4 w-4"><use href="#ic-whatsapp"/></svg>
+            Book Free Demo
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===================== HERO ===================== -->
+  <section id="top" class="relative min-h-[100svh] overflow-hidden pt-28 pb-20 sm:pt-36">
+    <div class="absolute inset-0 -z-10 bg-[radial-gradient(120%_120%_at_50%_-10%,#15132b_0%,#08080c_55%)]"></div>
+    <div class="blob -left-24 top-10 h-[28rem] w-[28rem] animate-aurora bg-brand-600"></div>
+    <div class="blob right-[-6rem] top-24 h-[26rem] w-[26rem] animate-aurora bg-violet-600" style="animation-delay:-6s"></div>
+    <div class="blob left-1/3 bottom-[-8rem] h-[24rem] w-[24rem] animate-aurora bg-amber-500" style="animation-delay:-11s"></div>
+    <div class="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,transparent,rgba(8,8,12,.5)_70%,#08080c)]"></div>
+    <div class="absolute inset-0 -z-10 opacity-[0.07] [background-image:linear-gradient(#fff_1px,transparent_1px),linear-gradient(90deg,#fff_1px,transparent_1px)] [background-size:64px_64px] [mask-image:radial-gradient(ellipse_at_center,#000_30%,transparent_75%)]"></div>
+
+    <div class="mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-[1.05fr_0.95fr]">
+      <!-- copy -->
+      <div class="reveal text-center lg:text-left">
+        <span class="inline-flex items-center gap-2 rounded-full glass px-3.5 py-1.5 text-xs font-medium text-brand-100">
+          <span class="relative flex h-2 w-2">
+            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber-400 opacity-75"></span>
+            <span class="relative inline-flex h-2 w-2 rounded-full bg-amber-400"></span>
+          </span>
+          2026–27 Foundation & Target Batches Open
+        </span>
+
+        <h1 class="mt-6 font-display text-[2.1rem] font-extrabold leading-[1.06] tracking-tight min-[400px]:text-[2.5rem] sm:text-6xl sm:leading-[1.04] lg:text-[4rem]">
+          Crack JEE &amp; NEET with<br class="hidden sm:block" />
+          Indore's <span class="text-gradient">result-focused</span> faculty
+        </h1>
+
+        <p class="mx-auto mt-6 max-w-xl text-base leading-relaxed text-white/70 sm:text-lg lg:mx-0">
+          Ex-Kota faculty, daily practice problems, weekly tests and one-on-one mentoring.
+          We don't just teach the syllabus — we <span class="text-white">train you to score under exam pressure</span>.
+        </p>
+
+        <div class="mt-8 flex flex-col items-center gap-3 sm:flex-row lg:justify-start">
+          <a href="https://wa.me/917389921010?text=Hi%2C%20I%20want%20to%20book%20the%20free%20demo%20lecture%20%2B%20aptitude%20test%20for%20JEE%2FNEET.%20Please%20share%20slots."
+             class="btn-primary group inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-brand-500 to-brand-600 px-7 py-4 text-base font-semibold sm:w-auto">
+            <svg class="h-5 w-5"><use href="#ic-whatsapp"/></svg>
+            Book Free Demo
+            <svg class="h-4 w-4 transition group-hover:translate-x-1"><use href="#ic-arrow"/></svg>
+          </a>
+          <a href="tel:+917389921010"
+             class="glass inline-flex w-full items-center justify-center gap-2 rounded-full px-7 py-4 text-base font-semibold text-white transition hover:bg-white/15 sm:w-auto">
+            <svg class="h-4 w-4"><use href="#ic-phone"/></svg>
+            Call Now
+          </a>
+        </div>
+
+        <p class="mt-4 flex items-center justify-center gap-2 text-sm text-white/50 lg:justify-start"><svg class="h-4 w-4 shrink-0 text-amber-400"><use href="#ic-check"/></svg> Free aptitude test + demo lecture · Scholarships on merit</p>
+
+        <!-- trust strip -->
+        <div class="mt-10 grid max-w-lg grid-cols-3 gap-3 lg:mx-0">
+          <div class="glass rounded-2xl px-3 py-4 text-center">
+            <div class="font-display text-2xl font-bold text-white sm:text-3xl" data-count="14">0</div>
+            <div class="mt-1 text-[11px] font-medium uppercase tracking-wide text-white/55">Years of Results</div>
+          </div>
+          <div class="glass rounded-2xl px-3 py-4 text-center">
+            <div class="font-display text-2xl font-bold text-white sm:text-3xl" data-count="2300" data-suffix="+">0</div>
+            <div class="mt-1 text-[11px] font-medium uppercase tracking-wide text-white/55">Students Mentored</div>
+          </div>
+          <div class="glass rounded-2xl px-3 py-4 text-center">
+            <div class="font-display text-2xl font-bold text-amber-300 sm:text-3xl" data-count="180" data-suffix="+">0</div>
+            <div class="mt-1 text-[11px] font-medium uppercase tracking-wide text-white/55">Selections</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- hero visual: results dashboard (no photos available) -->
+      <div class="reveal relative" data-delay="2">
+        <div class="relative mx-auto max-w-md lg:max-w-none">
+          <div class="grad-border card-hover rounded-5xl glass-card p-6 shadow-2xl shadow-black/60">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <span class="grid h-10 w-10 place-items-center rounded-xl bg-brand-500/25 text-brand-200"><svg class="h-5 w-5"><use href="#ic-trophy"/></svg></span>
+                <div>
+                  <div class="text-sm font-bold">Results 2025</div>
+                  <div class="text-[11px] text-white/50">Selection Dashboard</div>
+                </div>
+              </div>
+              <span class="rounded-full bg-amber-400/15 px-2.5 py-1 text-[11px] font-semibold text-amber-300">180+ Selections</span>
+            </div>
+
+            <!-- bar chart -->
+            <div class="mt-6 flex h-28 items-end justify-between gap-2">
+              <div class="flex-1 origin-bottom animate-grow-bar rounded-t-md bg-gradient-to-t from-brand-700 to-brand-400" style="height:42%; animation-delay:.2s"></div>
+              <div class="flex-1 origin-bottom animate-grow-bar rounded-t-md bg-gradient-to-t from-brand-700 to-brand-400" style="height:58%; animation-delay:.3s"></div>
+              <div class="flex-1 origin-bottom animate-grow-bar rounded-t-md bg-gradient-to-t from-brand-700 to-brand-400" style="height:50%; animation-delay:.4s"></div>
+              <div class="flex-1 origin-bottom animate-grow-bar rounded-t-md bg-gradient-to-t from-brand-700 to-brand-400" style="height:71%; animation-delay:.5s"></div>
+              <div class="flex-1 origin-bottom animate-grow-bar rounded-t-md bg-gradient-to-t from-brand-700 to-brand-400" style="height:64%; animation-delay:.6s"></div>
+              <div class="flex-1 origin-bottom animate-grow-bar rounded-t-md bg-gradient-to-t from-amber-600 to-amber-300" style="height:88%; animation-delay:.7s"></div>
+              <div class="flex-1 origin-bottom animate-grow-bar rounded-t-md bg-gradient-to-t from-amber-600 to-amber-300" style="height:100%; animation-delay:.8s"></div>
+            </div>
+            <div class="mt-2 flex justify-between text-[10px] text-white/35">
+              <span>'19</span><span>'20</span><span>'21</span><span>'22</span><span>'23</span><span>'24</span><span>'25</span>
+            </div>
+
+            <!-- result rows -->
+            <div class="mt-5 space-y-2">
+              <div class="flex items-center justify-between rounded-xl bg-white/5 px-3 py-2.5">
+                <div class="flex items-center gap-2.5">
+                  <span class="grid h-7 w-7 place-items-center rounded-lg bg-gradient-to-br from-brand-400 to-brand-700 text-[10px] font-bold">HV</span>
+                  <span class="text-xs font-semibold">Harsh Verma</span>
+                </div>
+                <span class="text-xs font-bold text-amber-300">AIR 642 · IIT</span>
+              </div>
+              <div class="flex items-center justify-between rounded-xl bg-white/5 px-3 py-2.5">
+                <div class="flex items-center gap-2.5">
+                  <span class="grid h-7 w-7 place-items-center rounded-lg bg-gradient-to-br from-violet-400 to-brand-600 text-[10px] font-bold">SA</span>
+                  <span class="text-xs font-semibold">Sneha Agrawal</span>
+                </div>
+                <span class="text-xs font-bold text-amber-300">NEET 681/720</span>
+              </div>
+              <div class="flex items-center justify-between rounded-xl bg-white/5 px-3 py-2.5">
+                <div class="flex items-center gap-2.5">
+                  <span class="grid h-7 w-7 place-items-center rounded-lg bg-gradient-to-br from-amber-400 to-brand-500 text-[10px] font-bold">YT</span>
+                  <span class="text-xs font-semibold">Yash Thakur</span>
+                </div>
+                <span class="text-xs font-bold text-amber-300">99.1 %ile</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- floating chips -->
+          <div class="glass-card absolute -left-2 top-10 animate-float rounded-2xl px-3.5 py-3 shadow-xl sm:-left-8 sm:px-4">
+            <div class="flex items-center gap-3">
+              <span class="grid h-9 w-9 place-items-center rounded-xl bg-brand-500/25 text-brand-200"><svg class="h-5 w-5"><use href="#ic-chart"/></svg></span>
+              <div>
+                <div class="text-sm font-bold">Weekly AITS</div>
+                <div class="text-[11px] text-white/60">All-India ranking</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card absolute -right-1 bottom-12 animate-float-slow rounded-2xl px-3.5 py-3 shadow-xl sm:-right-7 sm:px-4">
+            <div class="flex items-center gap-3">
+              <span class="grid h-9 w-9 place-items-center rounded-xl bg-amber-400/20 text-amber-300"><svg class="h-5 w-5"><use href="#ic-star"/></svg></span>
+              <div>
+                <div class="text-sm font-bold">4.9 / 5</div>
+                <div class="text-[11px] text-white/60">Google Rating</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== INSTITUTIONS MARQUEE ===================== -->
+  <section class="relative border-y border-white/10 bg-white/[0.02] py-6">
+    <p class="mb-4 text-center text-xs font-medium uppercase tracking-[0.25em] text-white/40">Our students now study at</p>
+    <div class="marquee-mask overflow-hidden">
+      <div class="marquee-track gap-12 px-6 text-lg font-semibold text-white/55">
+        <span>IIT Bombay</span><span>AIIMS</span><span>NIT Bhopal</span><span>IIIT Hyderabad</span>
+        <span>Govt. Medical College</span><span>BITS Pilani</span><span>IIT Delhi</span><span>MAMC</span>
+        <span>IIT Bombay</span><span>AIIMS</span><span>NIT Bhopal</span><span>IIIT Hyderabad</span>
+        <span>Govt. Medical College</span><span>BITS Pilani</span><span>IIT Delhi</span><span>MAMC</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== COURSES ===================== -->
+  <section id="courses" class="relative py-20 sm:py-32">
+    <div class="absolute inset-0 -z-10 bg-[radial-gradient(80%_60%_at_80%_0%,rgba(79,70,229,.12),transparent)]"></div>
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="reveal mx-auto max-w-2xl text-center">
+        <span class="text-sm font-semibold uppercase tracking-[0.2em] text-brand-400">Courses & Batches</span>
+        <h2 class="mt-3 font-display text-3xl font-extrabold tracking-tight sm:text-5xl">A program for every aspirant</h2>
+        <p class="mt-4 text-white/60">From Class 9 foundation to droppers' target batches — structured, test-driven, and built around results.</p>
+      </div>
+
+      <div class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <article class="reveal grad-border card-hover group rounded-3xl glass-card p-6" data-delay="0">
+          <div class="flex items-start justify-between">
+            <span class="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-brand-500/30 to-brand-700/20 text-brand-300"><svg class="h-6 w-6"><use href="#ic-target"/></svg></span>
+            <span class="rounded-full bg-amber-400/15 px-2.5 py-1 text-[11px] font-semibold text-amber-300">New Batch · June</span>
+          </div>
+          <h3 class="mt-5 font-display text-lg font-bold">JEE Main + Advanced <span class="text-white/40">(2-Year)</span></h3>
+          <p class="mt-2 text-sm leading-relaxed text-white/60">Class 11 + 12 integrated program. Full PCM, advanced problem sets, IIT-pattern test series.</p>
+          <div class="mt-5 flex items-center gap-4 border-t border-white/10 pt-4 text-xs text-white/50"><span class="inline-flex items-center gap-1.5"><svg class="h-3.5 w-3.5"><use href="#ic-clock"/></svg> 2 Years</span></div>
+        </article>
+
+        <article class="reveal grad-border card-hover group rounded-3xl glass-card p-6" data-delay="1">
+          <div class="flex items-start justify-between">
+            <span class="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-amber-500/25 to-amber-700/15 text-amber-300"><svg class="h-6 w-6"><use href="#ic-pulse"/></svg></span>
+            <span class="rounded-full bg-amber-400/15 px-2.5 py-1 text-[11px] font-semibold text-amber-300">New Batch · June</span>
+          </div>
+          <h3 class="mt-5 font-display text-lg font-bold">NEET <span class="text-white/40">(2-Year)</span></h3>
+          <p class="mt-2 text-sm leading-relaxed text-white/60">Physics, Chemistry, Biology with NCERT mastery, daily MCQ practice and full-length mocks.</p>
+          <div class="mt-5 flex items-center gap-4 border-t border-white/10 pt-4 text-xs text-white/50"><span class="inline-flex items-center gap-1.5"><svg class="h-3.5 w-3.5"><use href="#ic-clock"/></svg> 2 Years</span></div>
+        </article>
+
+        <article class="reveal grad-border card-hover group rounded-3xl glass-card p-6" data-delay="2">
+          <div class="flex items-start justify-between">
+            <span class="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-brand-500/30 to-brand-700/20 text-brand-300"><svg class="h-6 w-6"><use href="#ic-zap"/></svg></span>
+            <span class="rounded-full bg-brand-500/20 px-2.5 py-1 text-[11px] font-semibold text-brand-200">Filling Fast</span>
+          </div>
+          <h3 class="mt-5 font-display text-lg font-bold">1-Year Target <span class="text-white/40">(Droppers)</span></h3>
+          <p class="mt-2 text-sm leading-relaxed text-white/60">Intensive repeater batch for JEE/NEET aspirants — concept rebuild + relentless testing.</p>
+          <div class="mt-5 flex items-center gap-4 border-t border-white/10 pt-4 text-xs text-white/50"><span class="inline-flex items-center gap-1.5"><svg class="h-3.5 w-3.5"><use href="#ic-clock"/></svg> 1 Year</span></div>
+        </article>
+
+        <article class="reveal grad-border card-hover group rounded-3xl glass-card p-6" data-delay="0">
+          <div class="flex items-start justify-between">
+            <span class="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-amber-500/25 to-amber-700/15 text-amber-300"><svg class="h-6 w-6"><use href="#ic-layers"/></svg></span>
+            <span class="rounded-full bg-brand-500/20 px-2.5 py-1 text-[11px] font-semibold text-brand-200">Weekend Option</span>
+          </div>
+          <h3 class="mt-5 font-display text-lg font-bold">Foundation <span class="text-white/40">(Class 9 & 10)</span></h3>
+          <p class="mt-2 text-sm leading-relaxed text-white/60">Early Olympiad + NTSE foundation. Build the PCM base that makes JEE/NEET easier later.</p>
+          <div class="mt-5 flex items-center gap-4 border-t border-white/10 pt-4 text-xs text-white/50"><span class="inline-flex items-center gap-1.5"><svg class="h-3.5 w-3.5"><use href="#ic-clock"/></svg> Flexible</span></div>
+        </article>
+
+        <article class="reveal grad-border card-hover group rounded-3xl glass-card p-6" data-delay="1">
+          <div class="flex items-start justify-between">
+            <span class="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-brand-500/30 to-brand-700/20 text-brand-300"><svg class="h-6 w-6"><use href="#ic-flask"/></svg></span>
+            <span class="rounded-full bg-amber-400/15 px-2.5 py-1 text-[11px] font-semibold text-amber-300">Seasonal · Jan</span>
+          </div>
+          <h3 class="mt-5 font-display text-lg font-bold">Crash Course <span class="text-white/40">(Class 12)</span></h3>
+          <p class="mt-2 text-sm leading-relaxed text-white/60">90-day high-yield revision, formula sheets and 30+ mock tests before the exam.</p>
+          <div class="mt-5 flex items-center gap-4 border-t border-white/10 pt-4 text-xs text-white/50"><span class="inline-flex items-center gap-1.5"><svg class="h-3.5 w-3.5"><use href="#ic-clock"/></svg> 3 Months</span></div>
+        </article>
+
+        <article class="reveal grad-border card-hover group rounded-3xl glass-card p-6" data-delay="2">
+          <div class="flex items-start justify-between">
+            <span class="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-amber-500/25 to-amber-700/15 text-amber-300"><svg class="h-6 w-6"><use href="#ic-monitor"/></svg></span>
+            <span class="rounded-full bg-brand-500/20 px-2.5 py-1 text-[11px] font-semibold text-brand-200">Rolling</span>
+          </div>
+          <h3 class="mt-5 font-display text-lg font-bold">Online Live Batch</h3>
+          <p class="mt-2 text-sm leading-relaxed text-white/60">Same faculty, live + recorded lectures and digital test series for outstation students.</p>
+          <div class="mt-5 flex items-center gap-4 border-t border-white/10 pt-4 text-xs text-white/50"><span class="inline-flex items-center gap-1.5"><svg class="h-3.5 w-3.5"><use href="#ic-clock"/></svg> Flexible</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== RESULTS / STATS + TOPPERS ===================== -->
+  <section id="results" class="relative overflow-hidden py-20 sm:py-32">
+    <div class="absolute inset-0 -z-10 bg-gradient-to-b from-transparent via-[#312e81]/20 to-transparent"></div>
+    <div class="blob left-1/2 top-10 h-72 w-72 -translate-x-1/2 bg-brand-700 opacity-30"></div>
+
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="reveal mx-auto max-w-2xl text-center">
+        <span class="text-sm font-semibold uppercase tracking-[0.2em] text-brand-400">Results 2025</span>
+        <h2 class="mt-3 font-display text-3xl font-extrabold tracking-tight sm:text-5xl">Selections that <span class="text-gradient">speak for themselves</span></h2>
+        <p class="mt-4 text-white/60">Every name below is a student who started with a free demo, just like you can.</p>
+      </div>
+
+      <!-- stat band -->
+      <div class="reveal mt-12 grid grid-cols-2 gap-4 sm:grid-cols-4">
+        <div class="glass rounded-3xl p-6 text-center">
+          <div class="font-display text-3xl font-extrabold text-white sm:text-4xl"><span data-count="180" data-suffix="+">0</span></div>
+          <div class="mt-1 text-xs font-medium uppercase tracking-wide text-white/55">Selections 2025</div>
+        </div>
+        <div class="glass rounded-3xl p-6 text-center">
+          <div class="font-display text-3xl font-extrabold text-white sm:text-4xl"><span data-count="642" data-prefix="AIR ">0</span></div>
+          <div class="mt-1 text-xs font-medium uppercase tracking-wide text-white/55">Best JEE Adv Rank</div>
+        </div>
+        <div class="glass rounded-3xl p-6 text-center">
+          <div class="font-display text-3xl font-extrabold text-white sm:text-4xl"><span data-count="99.1" data-decimals="1" data-suffix="%ile">0</span></div>
+          <div class="mt-1 text-xs font-medium uppercase tracking-wide text-white/55">Top JEE Main</div>
+        </div>
+        <div class="glass rounded-3xl p-6 text-center">
+          <div class="flex items-center justify-center font-display text-3xl font-extrabold text-white sm:text-4xl"><span data-count="4.9" data-decimals="1">0</span><svg class="ml-1 h-5 w-5 text-amber-400"><use href="#ic-star"/></svg></div>
+          <div class="mt-1 text-xs font-medium uppercase tracking-wide text-white/55">Google Rating</div>
+        </div>
+      </div>
+
+      <!-- toppers -->
+      <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="reveal grad-border card-hover rounded-3xl glass-card p-5" data-delay="0">
+          <div class="flex items-center gap-4">
+            <span class="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-brand-400 to-brand-700 font-display text-lg font-bold">HV</span>
+            <div><div class="font-display font-bold">Harsh Verma</div><div class="text-xs text-white/50">JEE Advanced 2025</div></div>
+          </div>
+          <div class="mt-4 flex items-center justify-between rounded-xl bg-white/5 px-3 py-2.5">
+            <span class="text-sm font-bold text-amber-300">JEE Adv AIR 642</span><span class="text-xs font-medium text-white/70">IIT Bombay</span>
+          </div>
+        </div>
+        <div class="reveal grad-border card-hover rounded-3xl glass-card p-5" data-delay="1">
+          <div class="flex items-center gap-4">
+            <span class="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-violet-400 to-brand-600 font-display text-lg font-bold">SA</span>
+            <div><div class="font-display font-bold">Sneha Agrawal</div><div class="text-xs text-white/50">NEET 2025 · MBBS</div></div>
+          </div>
+          <div class="mt-4 flex items-center justify-between rounded-xl bg-white/5 px-3 py-2.5">
+            <span class="text-sm font-bold text-amber-300">NEET AIR 1,418</span><span class="text-xs font-medium text-white/70">681/720</span>
+          </div>
+        </div>
+        <div class="reveal grad-border card-hover rounded-3xl glass-card p-5" data-delay="2">
+          <div class="flex items-center gap-4">
+            <span class="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-amber-400 to-brand-500 font-display text-lg font-bold">YT</span>
+            <div><div class="font-display font-bold">Yash Thakur</div><div class="text-xs text-white/50">JEE Main 2025</div></div>
+          </div>
+          <div class="mt-4 flex items-center justify-between rounded-xl bg-white/5 px-3 py-2.5">
+            <span class="text-sm font-bold text-amber-300">99.1 %ile</span><span class="text-xs font-medium text-white/70">NIT Bhopal</span>
+          </div>
+        </div>
+        <div class="reveal grad-border card-hover rounded-3xl glass-card p-5" data-delay="0">
+          <div class="flex items-center gap-4">
+            <span class="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-brand-400 to-violet-600 font-display text-lg font-bold">RJ</span>
+            <div><div class="font-display font-bold">Riya Jain</div><div class="text-xs text-white/50">NEET 2025</div></div>
+          </div>
+          <div class="mt-4 flex items-center justify-between rounded-xl bg-white/5 px-3 py-2.5">
+            <span class="text-sm font-bold text-amber-300">NEET 655/720</span><span class="text-xs font-medium text-white/70">Govt. Medical</span>
+          </div>
+        </div>
+        <div class="reveal grad-border card-hover rounded-3xl glass-card p-5" data-delay="1">
+          <div class="flex items-center gap-4">
+            <span class="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-amber-400 to-violet-500 font-display text-lg font-bold">AC</span>
+            <div><div class="font-display font-bold">Aman Chouhan</div><div class="text-xs text-white/50">JEE Main 2025</div></div>
+          </div>
+          <div class="mt-4 flex items-center justify-between rounded-xl bg-white/5 px-3 py-2.5">
+            <span class="text-sm font-bold text-amber-300">JEE 98.7 %ile</span><span class="text-xs font-medium text-white/70">IIIT</span>
+          </div>
+        </div>
+        <div class="reveal grad-border card-hover rounded-3xl glass-card p-5" data-delay="2">
+          <div class="flex items-center gap-4">
+            <span class="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-violet-400 to-amber-500 font-display text-lg font-bold">PN</span>
+            <div><div class="font-display font-bold">Pooja Nair</div><div class="text-xs text-white/50">NEET 2025</div></div>
+          </div>
+          <div class="mt-4 flex items-center justify-between rounded-xl bg-white/5 px-3 py-2.5">
+            <span class="text-sm font-bold text-amber-300">NEET 640/720</span><span class="text-xs font-medium text-white/70">BDS</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== WHY US ===================== -->
+  <section class="relative py-20 sm:py-32">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="grid items-start gap-14 lg:grid-cols-[0.9fr_1.1fr]">
+        <div class="reveal lg:sticky lg:top-28">
+          <span class="text-sm font-semibold uppercase tracking-[0.2em] text-brand-400">Why Aakar</span>
+          <h2 class="mt-3 font-display text-3xl font-extrabold tracking-tight sm:text-5xl">Built to make <span class="text-gradient">ranks</span>, not just attendance</h2>
+          <p class="mt-4 max-w-md text-white/60">Capped batches, weekly all-India tests and a mentor who knows your weak chapters. The system is the difference.</p>
+          <a href="https://wa.me/917389921010?text=Hi%2C%20I%27d%20like%20to%20book%20a%20free%20demo%20lecture%20for%20JEE%2FNEET."
+             class="btn-primary mt-7 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-brand-500 to-brand-600 px-6 py-3.5 text-sm font-semibold">
+            <svg class="h-4 w-4"><use href="#ic-whatsapp"/></svg> Book a free demo →
+          </a>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div class="reveal grad-border card-hover rounded-3xl glass-card p-6" data-delay="0">
+            <span class="grid h-11 w-11 place-items-center rounded-xl bg-brand-500/20 text-brand-300"><svg class="h-5 w-5"><use href="#ic-trophy"/></svg></span>
+            <h3 class="mt-4 font-display font-bold">Ex-Kota & IIT Faculty</h3>
+            <p class="mt-2 text-sm text-white/60">Learn from teachers who trained at India's top coaching hubs and know exactly what the exam demands.</p>
+          </div>
+          <div class="reveal grad-border card-hover rounded-3xl glass-card p-6" data-delay="1">
+            <span class="grid h-11 w-11 place-items-center rounded-xl bg-amber-400/15 text-amber-300"><svg class="h-5 w-5"><use href="#ic-chart"/></svg></span>
+            <h3 class="mt-4 font-display font-bold">Weekly Test + Rank</h3>
+            <p class="mt-2 text-sm text-white/60">AITS-style tests every week with all-India-pattern ranking so you always know where you stand.</p>
+          </div>
+          <div class="reveal grad-border card-hover rounded-3xl glass-card p-6" data-delay="2">
+            <span class="grid h-11 w-11 place-items-center rounded-xl bg-brand-500/20 text-brand-300"><svg class="h-5 w-5"><use href="#ic-user-check"/></svg></span>
+            <h3 class="mt-4 font-display font-bold">1-on-1 Mentoring</h3>
+            <p class="mt-2 text-sm text-white/60">A dedicated mentor tracks each student's performance and fixes weak areas before they cost marks.</p>
+          </div>
+          <div class="reveal grad-border card-hover rounded-3xl glass-card p-6" data-delay="0">
+            <span class="grid h-11 w-11 place-items-center rounded-xl bg-amber-400/15 text-amber-300"><svg class="h-5 w-5"><use href="#ic-book"/></svg></span>
+            <h3 class="mt-4 font-display font-bold">DPP & Study Material</h3>
+            <p class="mt-2 text-sm text-white/60">Daily Practice Problems and our own modules — no need to juggle five different reference books.</p>
+          </div>
+          <div class="reveal grad-border card-hover rounded-3xl glass-card p-6" data-delay="1">
+            <span class="grid h-11 w-11 place-items-center rounded-xl bg-brand-500/20 text-brand-300"><svg class="h-5 w-5"><use href="#ic-users"/></svg></span>
+            <h3 class="mt-4 font-display font-bold">Batch of 30, Not 300</h3>
+            <p class="mt-2 text-sm text-white/60">Capped batch size means the teacher actually knows your name and your weak chapters.</p>
+          </div>
+          <div class="reveal grad-border card-hover rounded-3xl glass-card p-6" data-delay="2">
+            <span class="grid h-11 w-11 place-items-center rounded-xl bg-amber-400/15 text-amber-300"><svg class="h-5 w-5"><use href="#ic-phone-report"/></svg></span>
+            <h3 class="mt-4 font-display font-bold">Parent Progress Reports</h3>
+            <p class="mt-2 text-sm text-white/60">Regular WhatsApp updates on attendance, test scores and improvement — full transparency.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FACULTY ===================== -->
+  <section class="relative py-20 sm:py-32">
+    <div class="absolute inset-0 -z-10 bg-[radial-gradient(70%_50%_at_20%_50%,rgba(245,158,11,.08),transparent)]"></div>
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="reveal mx-auto max-w-2xl text-center">
+        <span class="text-sm font-semibold uppercase tracking-[0.2em] text-brand-400">The Faculty</span>
+        <h2 class="mt-3 font-display text-3xl font-extrabold tracking-tight sm:text-5xl">Teachers who've made toppers</h2>
+      </div>
+      <div class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="reveal grad-border card-hover rounded-3xl glass-card p-6 text-center" data-delay="0">
+          <span class="mx-auto grid h-20 w-20 place-items-center rounded-full bg-gradient-to-br from-brand-400 to-brand-700 font-display text-2xl font-bold">RM</span>
+          <h3 class="mt-4 font-display font-bold">Dr. Rajeev Malhotra</h3>
+          <p class="text-sm text-amber-300">Physics</p>
+          <p class="mt-2 text-xs text-white/50">Ph.D · Ex-Kota</p>
+          <p class="text-xs text-white/40">16 yrs · JEE/NEET</p>
+        </div>
+        <div class="reveal grad-border card-hover rounded-3xl glass-card p-6 text-center" data-delay="1">
+          <span class="mx-auto grid h-20 w-20 place-items-center rounded-full bg-gradient-to-br from-violet-400 to-brand-700 font-display text-2xl font-bold">AI</span>
+          <h3 class="mt-4 font-display font-bold">Mr. Anand Iyer</h3>
+          <p class="text-sm text-amber-300">Mathematics</p>
+          <p class="mt-2 text-xs text-white/50">M.Tech, IIT</p>
+          <p class="text-xs text-white/40">13 yrs · JEE Adv</p>
+        </div>
+        <div class="reveal grad-border card-hover rounded-3xl glass-card p-6 text-center" data-delay="2">
+          <span class="mx-auto grid h-20 w-20 place-items-center rounded-full bg-gradient-to-br from-amber-400 to-brand-600 font-display text-2xl font-bold">MS</span>
+          <h3 class="mt-4 font-display font-bold">Dr. Meena Saxena</h3>
+          <p class="text-sm text-amber-300">Biology</p>
+          <p class="mt-2 text-xs text-white/50">MBBS</p>
+          <p class="text-xs text-white/40">11 yrs · NEET</p>
+        </div>
+        <div class="reveal grad-border card-hover rounded-3xl glass-card p-6 text-center" data-delay="3">
+          <span class="mx-auto grid h-20 w-20 place-items-center rounded-full bg-gradient-to-br from-brand-400 to-amber-500 font-display text-2xl font-bold">SG</span>
+          <h3 class="mt-4 font-display font-bold">Mr. Sahil Gupta</h3>
+          <p class="text-sm text-amber-300">Chemistry</p>
+          <p class="mt-2 text-xs text-white/50">M.Sc · NET</p>
+          <p class="text-xs text-white/40">12 yrs · JEE/NEET</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CAMPUS (no photos → gradient tiles) ===================== -->
+  <section class="relative py-12 sm:py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="reveal mb-10 text-center">
+        <span class="text-sm font-semibold uppercase tracking-[0.2em] text-brand-400">Inside the Academy</span>
+        <h2 class="mt-3 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">A campus built for focus</h2>
+      </div>
+      <div class="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
+        <div class="reveal grad-border card-hover group relative flex h-44 flex-col justify-between overflow-hidden rounded-3xl bg-gradient-to-br from-brand-600/40 to-brand-900/30 p-5" data-delay="0">
+          <span class="grid h-11 w-11 place-items-center rounded-xl bg-white/10 text-brand-100"><svg class="h-5 w-5"><use href="#ic-monitor"/></svg></span>
+          <div><div class="font-display font-bold">Smart Classroom</div><div class="text-xs text-white/55">Digital boards · recorded lectures</div></div>
+        </div>
+        <div class="reveal grad-border card-hover group relative flex h-44 flex-col justify-between overflow-hidden rounded-3xl bg-gradient-to-br from-amber-500/30 to-brand-800/30 p-5" data-delay="1">
+          <span class="grid h-11 w-11 place-items-center rounded-xl bg-white/10 text-amber-200"><svg class="h-5 w-5"><use href="#ic-clipboard"/></svg></span>
+          <div><div class="font-display font-bold">Test Hall</div><div class="text-xs text-white/55">Weekly exam-hall conditions</div></div>
+        </div>
+        <div class="reveal grad-border card-hover group relative flex h-44 flex-col justify-between overflow-hidden rounded-3xl bg-gradient-to-br from-violet-600/35 to-brand-900/30 p-5" data-delay="2">
+          <span class="grid h-11 w-11 place-items-center rounded-xl bg-white/10 text-violet-100"><svg class="h-5 w-5"><use href="#ic-message"/></svg></span>
+          <div><div class="font-display font-bold">Doubt Counter</div><div class="text-xs text-white/55">Same-day doubt resolution</div></div>
+        </div>
+        <div class="reveal grad-border card-hover group relative flex h-44 flex-col justify-between overflow-hidden rounded-3xl bg-gradient-to-br from-brand-700/35 to-violet-900/30 p-5" data-delay="0">
+          <span class="grid h-11 w-11 place-items-center rounded-xl bg-white/10 text-brand-100"><svg class="h-5 w-5"><use href="#ic-book"/></svg></span>
+          <div><div class="font-display font-bold">Library</div><div class="text-xs text-white/55">Silent study + reference modules</div></div>
+        </div>
+        <div class="reveal grad-border card-hover group relative flex h-44 flex-col justify-between overflow-hidden rounded-3xl bg-gradient-to-br from-amber-500/30 to-violet-800/30 p-5" data-delay="1">
+          <span class="grid h-11 w-11 place-items-center rounded-xl bg-white/10 text-amber-200"><svg class="h-5 w-5"><use href="#ic-award"/></svg></span>
+          <div><div class="font-display font-bold">Result Felicitation</div><div class="text-xs text-white/55">Where toppers are celebrated</div></div>
+        </div>
+        <div class="reveal grad-border card-hover group relative flex h-44 flex-col justify-between overflow-hidden rounded-3xl bg-gradient-to-br from-brand-600/40 to-amber-700/25 p-5" data-delay="2">
+          <span class="grid h-11 w-11 place-items-center rounded-xl bg-white/10 text-brand-100"><svg class="h-5 w-5"><use href="#ic-user-check"/></svg></span>
+          <div><div class="font-display font-bold">Mentoring Cabin</div><div class="text-xs text-white/55">1-on-1 performance reviews</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PRICING / FEES ===================== -->
+  <section id="pricing" class="relative py-20 sm:py-32">
+    <div class="absolute inset-0 -z-10 bg-[radial-gradient(80%_60%_at_50%_0%,rgba(79,70,229,.14),transparent)]"></div>
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="reveal mx-auto max-w-2xl text-center">
+        <span class="text-sm font-semibold uppercase tracking-[0.2em] text-brand-400">Fees & Scholarships</span>
+        <h2 class="mt-3 font-display text-3xl font-extrabold tracking-tight sm:text-5xl">Coaching that rewards effort</h2>
+        <p class="mt-4 text-white/60">Transparent fees with <span class="text-white">scholarships up to 90%</span> on the free aptitude test. EMI options available.</p>
+      </div>
+
+      <div class="mt-14 grid items-stretch gap-6 lg:grid-cols-3">
+        <div class="reveal grad-border card-hover flex flex-col rounded-4xl glass-card p-7" data-delay="0">
+          <h3 class="font-display text-lg font-bold">Foundation</h3>
+          <p class="mt-1 text-sm text-white/55">Class 9 & 10 · early edge</p>
+          <div class="mt-5 flex items-end gap-1">
+            <span class="font-display text-4xl font-extrabold">₹39,000</span><span class="mb-1 text-sm text-white/50">/ year</span>
+          </div>
+          <ul class="mt-6 space-y-3 text-sm text-white/70">
+            <li class="flex items-center gap-2.5"><span class="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-amber-400/20 text-amber-300"><svg class="h-3 w-3"><use href="#ic-check"/></svg></span>Olympiad + NTSE prep</li>
+            <li class="flex items-center gap-2.5"><span class="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-amber-400/20 text-amber-300"><svg class="h-3 w-3"><use href="#ic-check"/></svg></span>Strong PCM base</li>
+            <li class="flex items-center gap-2.5"><span class="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-amber-400/20 text-amber-300"><svg class="h-3 w-3"><use href="#ic-check"/></svg></span>Weekend-friendly batches</li>
+            <li class="flex items-center gap-2.5"><span class="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-amber-400/20 text-amber-300"><svg class="h-3 w-3"><use href="#ic-check"/></svg></span>Parent progress reports</li>
+          </ul>
+          <a href="https://wa.me/917389921010?text=Hi%2C%20I%27m%20interested%20in%20the%20Foundation%20(Class%209%2F10)%20program.%20Please%20share%20details."
+             class="mt-7 inline-flex items-center justify-center gap-2 rounded-full glass px-6 py-3.5 text-sm font-semibold transition hover:bg-white/15"><svg class="h-4 w-4"><use href="#ic-whatsapp"/></svg> Enquire</a>
+        </div>
+
+        <div class="reveal relative flex flex-col rounded-4xl p-[1.5px]" data-delay="1">
+          <div class="absolute -inset-px -z-10 rounded-4xl bg-gradient-to-b from-brand-400 via-brand-600 to-amber-500 opacity-90 blur-[2px]"></div>
+          <div class="flex h-full flex-col rounded-4xl bg-[#100f1c] p-7 ring-1 ring-white/10">
+            <div class="flex items-center justify-between">
+              <h3 class="font-display text-lg font-bold">2-Year Target</h3>
+              <span class="rounded-full bg-gradient-to-r from-brand-500 to-brand-600 px-3 py-1 text-[11px] font-bold uppercase tracking-wide shadow-lg shadow-brand-600/40">Most Popular</span>
+            </div>
+            <p class="mt-1 text-sm text-white/55">JEE or NEET · Class 11 + 12</p>
+            <div class="mt-5 flex items-end gap-1">
+              <span class="font-display text-5xl font-extrabold text-gradient">₹84,000</span><span class="mb-1 text-sm text-white/50">/ year</span>
+            </div>
+            <ul class="mt-6 space-y-3 text-sm text-white/80">
+              <li class="flex items-center gap-2.5"><span class="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand-500/30 text-brand-200"><svg class="h-3 w-3"><use href="#ic-check"/></svg></span>Full PCM / PCB · Ex-Kota faculty</li>
+              <li class="flex items-center gap-2.5"><span class="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand-500/30 text-brand-200"><svg class="h-3 w-3"><use href="#ic-check"/></svg></span>Weekly AITS + all-India rank</li>
+              <li class="flex items-center gap-2.5"><span class="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand-500/30 text-brand-200"><svg class="h-3 w-3"><use href="#ic-check"/></svg></span>Daily Practice Problems + modules</li>
+              <li class="flex items-center gap-2.5"><span class="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand-500/30 text-brand-200"><svg class="h-3 w-3"><use href="#ic-check"/></svg></span>1-on-1 mentor · batch of 30</li>
+              <li class="flex items-center gap-2.5"><span class="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand-500/30 text-brand-200"><svg class="h-3 w-3"><use href="#ic-check"/></svg></span>Scholarship eligible</li>
+            </ul>
+            <a href="https://wa.me/917389921010?text=Hi%2C%20I%27m%20interested%20in%20the%202-Year%20Target%20(JEE%2FNEET)%20program.%20Please%20share%20details%20%26%20scholarship%20info."
+               class="btn-primary mt-7 inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-brand-500 to-brand-600 px-6 py-3.5 text-sm font-bold"><svg class="h-4 w-4"><use href="#ic-whatsapp"/></svg> Book Free Aptitude Test</a>
+          </div>
+        </div>
+
+        <div class="reveal grad-border card-hover flex flex-col rounded-4xl glass-card p-7" data-delay="2">
+          <h3 class="font-display text-lg font-bold">Droppers (1-Year)</h3>
+          <p class="mt-1 text-sm text-white/55">Repeat smarter · score higher</p>
+          <div class="mt-5 flex items-end gap-1">
+            <span class="font-display text-4xl font-extrabold">₹98,000</span><span class="mb-1 text-sm text-white/50">/ course</span>
+          </div>
+          <ul class="mt-6 space-y-3 text-sm text-white/70">
+            <li class="flex items-center gap-2.5"><span class="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-amber-400/20 text-amber-300"><svg class="h-3 w-3"><use href="#ic-check"/></svg></span>Full concept rebuild</li>
+            <li class="flex items-center gap-2.5"><span class="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-amber-400/20 text-amber-300"><svg class="h-3 w-3"><use href="#ic-check"/></svg></span>Relentless test series</li>
+            <li class="flex items-center gap-2.5"><span class="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-amber-400/20 text-amber-300"><svg class="h-3 w-3"><use href="#ic-check"/></svg></span>Priority mentoring</li>
+            <li class="flex items-center gap-2.5"><span class="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-amber-400/20 text-amber-300"><svg class="h-3 w-3"><use href="#ic-check"/></svg></span>Scholarship eligible</li>
+          </ul>
+          <a href="https://wa.me/917389921010?text=Hi%2C%20I%27m%20interested%20in%20the%201-Year%20Droppers%20program.%20Please%20share%20details."
+             class="mt-7 inline-flex items-center justify-center gap-2 rounded-full glass px-6 py-3.5 text-sm font-semibold transition hover:bg-white/15"><svg class="h-4 w-4"><use href="#ic-whatsapp"/></svg> Talk to Admissions</a>
+        </div>
+      </div>
+      <p class="reveal mt-6 text-center text-xs text-white/40">Indicative fees for this demo · final structure, EMI and scholarship slab confirmed after the free aptitude test.</p>
+    </div>
+  </section>
+
+  <!-- ===================== TESTIMONIALS ===================== -->
+  <section id="reviews" class="relative py-20 sm:py-32">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="reveal mx-auto max-w-2xl text-center">
+        <span class="text-sm font-semibold uppercase tracking-[0.2em] text-brand-400">Parents & Students</span>
+        <h2 class="mt-3 font-display text-3xl font-extrabold tracking-tight sm:text-5xl">Trusted across Indore</h2>
+        <div class="mt-4 flex items-center justify-center gap-2 text-sm text-white/60"><span class="flex gap-0.5 text-amber-400"><svg class="h-4 w-4"><use href="#ic-star"/></svg><svg class="h-4 w-4"><use href="#ic-star"/></svg><svg class="h-4 w-4"><use href="#ic-star"/></svg><svg class="h-4 w-4"><use href="#ic-star"/></svg><svg class="h-4 w-4"><use href="#ic-star"/></svg></span> 4.9 average · result-first reputation</div>
+      </div>
+
+      <div class="mt-14 grid gap-5 lg:grid-cols-3">
+        <figure class="reveal grad-border card-hover flex flex-col rounded-3xl glass-card p-7" data-delay="0">
+          <div class="flex gap-0.5 text-amber-400">
+            <svg class="h-4 w-4"><use href="#ic-star"/></svg><svg class="h-4 w-4"><use href="#ic-star"/></svg><svg class="h-4 w-4"><use href="#ic-star"/></svg><svg class="h-4 w-4"><use href="#ic-star"/></svg><svg class="h-4 w-4"><use href="#ic-star"/></svg>
+          </div>
+          <blockquote class="mt-4 flex-1 text-sm leading-relaxed text-white/80">"My daughter cleared NEET with a government medical seat. The weekly tests and the mentor's constant follow-up made all the difference. We never felt left alone."</blockquote>
+          <figcaption class="mt-6 flex items-center gap-3 border-t border-white/10 pt-5">
+            <span class="grid h-11 w-11 place-items-center rounded-full bg-gradient-to-br from-brand-400 to-brand-700 text-sm font-bold">MD</span>
+            <div><div class="text-sm font-semibold">Mrs. Deshpande</div><div class="text-xs text-white/50">Parent · NEET 2025</div></div>
+          </figcaption>
+        </figure>
+
+        <figure class="reveal grad-border card-hover flex flex-col rounded-3xl glass-card p-7 lg:-translate-y-4" data-delay="1">
+          <div class="flex gap-0.5 text-amber-400">
+            <svg class="h-4 w-4"><use href="#ic-star"/></svg><svg class="h-4 w-4"><use href="#ic-star"/></svg><svg class="h-4 w-4"><use href="#ic-star"/></svg><svg class="h-4 w-4"><use href="#ic-star"/></svg><svg class="h-4 w-4"><use href="#ic-star"/></svg>
+          </div>
+          <blockquote class="mt-4 flex-1 text-sm leading-relaxed text-white/80">"The DPPs and the test series were brutal in the best way. By the actual JEE, nothing surprised me. Forever grateful to the Physics team."</blockquote>
+          <figcaption class="mt-6 flex items-center gap-3 border-t border-white/10 pt-5">
+            <span class="grid h-11 w-11 place-items-center rounded-full bg-gradient-to-br from-amber-400 to-brand-600 text-sm font-bold">HV</span>
+            <div><div class="text-sm font-semibold">Harsh Verma</div><div class="text-xs text-white/50">JEE Advanced · IIT Bombay</div></div>
+          </figcaption>
+        </figure>
+
+        <figure class="reveal grad-border card-hover flex flex-col rounded-3xl glass-card p-7" data-delay="2">
+          <div class="flex gap-0.5 text-amber-400">
+            <svg class="h-4 w-4"><use href="#ic-star"/></svg><svg class="h-4 w-4"><use href="#ic-star"/></svg><svg class="h-4 w-4"><use href="#ic-star"/></svg><svg class="h-4 w-4"><use href="#ic-star"/></svg><svg class="h-4 w-4"><use href="#ic-star"/></svg>
+          </div>
+          <blockquote class="mt-4 flex-1 text-sm leading-relaxed text-white/80">"We took the 1-year target batch after a disappointing first attempt. The academy rebuilt her confidence and her score jumped massively. Highly recommended in Indore."</blockquote>
+          <figcaption class="mt-6 flex items-center gap-3 border-t border-white/10 pt-5">
+            <span class="grid h-11 w-11 place-items-center rounded-full bg-gradient-to-br from-violet-400 to-brand-600 text-sm font-bold">MA</span>
+            <div><div class="text-sm font-semibold">Mr. Agrawal</div><div class="text-xs text-white/50">Parent of dropper student</div></div>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CTA BAND ===================== -->
+  <section class="relative px-4 py-12 sm:px-6 sm:py-20">
+    <div class="reveal relative mx-auto max-w-6xl overflow-hidden rounded-5xl px-6 py-16 text-center sm:px-12 sm:py-24">
+      <div class="absolute inset-0 -z-10 bg-gradient-to-br from-brand-600 via-brand-700 to-violet-700"></div>
+      <div class="blob left-10 top-0 h-56 w-56 bg-amber-400 opacity-40"></div>
+      <div class="blob right-10 bottom-0 h-56 w-56 bg-violet-400 opacity-40"></div>
+      <div class="absolute inset-0 -z-10 opacity-20 [background-image:linear-gradient(#fff_1px,transparent_1px),linear-gradient(90deg,#fff_1px,transparent_1px)] [background-size:48px_48px] [mask-image:radial-gradient(ellipse_at_center,#000,transparent_70%)]"></div>
+
+      <h2 class="mx-auto max-w-2xl font-display text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl">Sit a free demo lecture + aptitude test</h2>
+      <p class="mx-auto mt-4 max-w-xl text-white/90">See the teaching, meet the faculty, and get an honest assessment of where your child stands — before you pay a single rupee. Seats per batch are limited.</p>
+      <div class="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <a href="https://wa.me/917389921010?text=Hi%2C%20I%27d%20like%20to%20book%20the%20FREE%20demo%20lecture%20and%20aptitude%20test.%20Please%20share%20the%20next%20available%20slot."
+           class="btn-primary inline-flex w-full items-center justify-center gap-2 rounded-full bg-white px-7 py-4 text-base font-bold text-[#25D366] sm:w-auto">
+           <svg class="h-5 w-5"><use href="#ic-whatsapp"/></svg>
+           <span class="text-brand-700">Book Free Demo on WhatsApp</span>
+        </a>
+        <a href="tel:+917389921010"
+           class="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/40 bg-white/10 px-7 py-4 text-base font-semibold backdrop-blur transition hover:bg-white/20 sm:w-auto">
+           <svg class="h-4 w-4"><use href="#ic-phone"/></svg> Call Admissions
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FAQ ===================== -->
+  <section id="faq" class="relative py-20 sm:py-28">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6">
+      <div class="reveal text-center">
+        <span class="text-sm font-semibold uppercase tracking-[0.2em] text-brand-400">FAQ</span>
+        <h2 class="mt-3 font-display text-3xl font-extrabold tracking-tight sm:text-5xl">Questions, answered</h2>
+      </div>
+
+      <div class="mt-12 space-y-3">
+        <div class="faq-item reveal grad-border overflow-hidden rounded-2xl glass-card">
+          <button class="faq-toggle flex w-full items-center justify-between gap-4 px-6 py-5 text-left">
+            <span class="font-display font-semibold">When do the new JEE/NEET batches start?</span>
+            <span class="faq-icon grid h-7 w-7 shrink-0 place-items-center rounded-full bg-brand-500/20 text-brand-300 transition-transform duration-300 text-xl leading-none">+</span>
+          </button>
+          <div class="faq-body"><p class="px-6 pb-6 text-sm leading-relaxed text-white/65">New 2-year and 1-year batches start in June. Foundation and crash courses run separately. WhatsApp us for the exact start date and remaining seats.</p></div>
+        </div>
+        <div class="faq-item reveal grad-border overflow-hidden rounded-2xl glass-card">
+          <button class="faq-toggle flex w-full items-center justify-between gap-4 px-6 py-5 text-left">
+            <span class="font-display font-semibold">What is the fee structure?</span>
+            <span class="faq-icon grid h-7 w-7 shrink-0 place-items-center rounded-full bg-brand-500/20 text-brand-300 transition-transform duration-300 text-xl leading-none">+</span>
+          </button>
+          <div class="faq-body"><p class="px-6 pb-6 text-sm leading-relaxed text-white/65">Fees vary by course (2-year / 1-year / crash) and are very competitive for Indore. Scholarships are available based on the aptitude test. Call or WhatsApp for the current structure.</p></div>
+        </div>
+        <div class="faq-item reveal grad-border overflow-hidden rounded-2xl glass-card">
+          <button class="faq-toggle flex w-full items-center justify-between gap-4 px-6 py-5 text-left">
+            <span class="font-display font-semibold">Do you offer scholarships?</span>
+            <span class="faq-icon grid h-7 w-7 shrink-0 place-items-center rounded-full bg-brand-500/20 text-brand-300 transition-transform duration-300 text-xl leading-none">+</span>
+          </button>
+          <div class="faq-body"><p class="px-6 pb-6 text-sm leading-relaxed text-white/65">Yes. Students who perform well in our free aptitude test qualify for fee scholarships. Book the test to find out your eligibility.</p></div>
+        </div>
+        <div class="faq-item reveal grad-border overflow-hidden rounded-2xl glass-card">
+          <button class="faq-toggle flex w-full items-center justify-between gap-4 px-6 py-5 text-left">
+            <span class="font-display font-semibold">Is there an online option for outstation students?</span>
+            <span class="faq-icon grid h-7 w-7 shrink-0 place-items-center rounded-full bg-brand-500/20 text-brand-300 transition-transform duration-300 text-xl leading-none">+</span>
+          </button>
+          <div class="faq-body"><p class="px-6 pb-6 text-sm leading-relaxed text-white/65">Yes — our Online Live Batch has the same faculty, live + recorded lectures and the full digital test series. Ask us for a demo login.</p></div>
+        </div>
+        <div class="faq-item reveal grad-border overflow-hidden rounded-2xl glass-card">
+          <button class="faq-toggle flex w-full items-center justify-between gap-4 px-6 py-5 text-left">
+            <span class="font-display font-semibold">Can I get a demo before enrolling?</span>
+            <span class="faq-icon grid h-7 w-7 shrink-0 place-items-center rounded-full bg-brand-500/20 text-brand-300 transition-transform duration-300 text-xl leading-none">+</span>
+          </button>
+          <div class="faq-body"><p class="px-6 pb-6 text-sm leading-relaxed text-white/65">Absolutely. We insist on it. Attend a free demo lecture and aptitude test so you can decide with full confidence.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="relative border-t border-white/10 bg-white/[0.02] pb-28 pt-16 sm:pb-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="grid gap-10 lg:grid-cols-[1.4fr_1fr_1fr]">
+        <div>
+          <div class="flex items-center gap-2.5">
+            <span class="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-brand-500 to-brand-800 p-1.5">
+              <svg class="h-full w-full"><use href="#ic-logo"/></svg>
+            </span>
+            <span class="font-display text-lg font-bold">Aakar JEE & NEET Academy</span>
+          </div>
+          <p class="mt-4 max-w-sm text-sm text-white/55">Indore · IIT-JEE & NEET Specialists. JEE · NEET · Foundation · Droppers · Online — Admissions Open.</p>
+          <div class="mt-5 flex gap-3">
+            <a href="https://instagram.com/" aria-label="Instagram" class="grid h-10 w-10 place-items-center rounded-xl glass text-white/70 transition hover:bg-white/15 hover:text-white"><svg class="h-5 w-5"><use href="#ic-instagram"/></svg></a>
+            <a href="https://facebook.com/" aria-label="Facebook" class="grid h-10 w-10 place-items-center rounded-xl glass text-white/70 transition hover:bg-white/15 hover:text-white"><svg class="h-5 w-5"><use href="#ic-facebook"/></svg></a>
+            <a href="https://youtube.com/" aria-label="YouTube" class="grid h-10 w-10 place-items-center rounded-xl glass text-white/70 transition hover:bg-white/15 hover:text-white"><svg class="h-5 w-5"><use href="#ic-youtube"/></svg></a>
+            <a href="https://wa.me/917389921010" aria-label="WhatsApp" class="grid h-10 w-10 place-items-center rounded-xl glass text-white/70 transition hover:bg-white/15 hover:text-white"><svg class="h-5 w-5"><use href="#ic-whatsapp"/></svg></a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-display text-sm font-bold uppercase tracking-wide text-white/80">Explore</h4>
+          <ul class="mt-4 space-y-2.5 text-sm text-white/55">
+            <li><a href="#courses" class="transition hover:text-white">Courses</a></li>
+            <li><a href="#results" class="transition hover:text-white">Results</a></li>
+            <li><a href="#pricing" class="transition hover:text-white">Fees & Scholarships</a></li>
+            <li><a href="#reviews" class="transition hover:text-white">Reviews</a></li>
+            <li><a href="#faq" class="transition hover:text-white">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-display text-sm font-bold uppercase tracking-wide text-white/80">Visit / Admissions</h4>
+          <ul class="mt-4 space-y-3 text-sm text-white/55">
+            <li class="flex gap-2.5"><svg class="mt-0.5 h-4 w-4 shrink-0 text-amber-400"><use href="#ic-pin"/></svg><span>3rd Floor, Aakar Tower, Above HDFC Bank, MG Road, Indore 452001</span></li>
+            <li class="flex gap-2.5"><svg class="mt-0.5 h-4 w-4 shrink-0 text-amber-400"><use href="#ic-clock"/></svg><span>Mon–Sat 7:00 AM – 8:30 PM · Sun 8:00 AM – 1:00 PM</span></li>
+            <li><a href="tel:+917389921010" class="flex gap-2.5 transition hover:text-white"><svg class="mt-0.5 h-4 w-4 shrink-0 text-amber-400"><use href="#ic-phone"/></svg><span>+91 73899 21010</span></a></li>
+            <li><a href="mailto:admissions@aakaracademy.in" class="flex gap-2.5 transition hover:text-white"><svg class="mt-0.5 h-4 w-4 shrink-0 text-amber-400"><use href="#ic-mail"/></svg><span>admissions@aakaracademy.in</span></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-white/40 sm:flex-row">
+        <p>© <span id="year"></span> Aakar JEE & NEET Academy · Indore. All rights reserved.</p>
+        <p>Demo site · fictional content for showcase.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== FLOATING WHATSAPP ===================== -->
+  <a href="https://wa.me/917389921010?text=Hi%20Aakar%20Academy%2C%20I%27m%20interested%20in%20JEE%2FNEET%20coaching.%20Please%20share%20batch%20details%2C%20fees%20and%20the%20next%20demo%20class."
+     class="group fixed bottom-24 right-4 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] shadow-2xl shadow-green-900/40 transition hover:scale-110 sm:bottom-6"
+     aria-label="Chat on WhatsApp">
+    <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#25D366] opacity-40"></span>
+    <svg class="relative h-7 w-7 text-white"><use href="#ic-whatsapp"/></svg>
+  </a>
+
+  <!-- ===================== STICKY MOBILE BAR ===================== -->
+  <div class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-2 border-t border-white/10 bg-ink/80 p-2.5 backdrop-blur-xl sm:hidden">
+    <a href="tel:+917389921010" class="flex items-center justify-center gap-2 rounded-full glass py-3 text-sm font-semibold">
+      <svg class="h-4 w-4"><use href="#ic-phone"/></svg> Call
+    </a>
+    <a href="https://wa.me/917389921010?text=Hi%2C%20I%20want%20to%20book%20the%20free%20demo%20lecture%20%2B%20aptitude%20test%20for%20JEE%2FNEET.%20Please%20share%20slots."
+       class="btn-primary flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-brand-500 to-brand-600 py-3 text-sm font-bold"><svg class="h-4 w-4"><use href="#ic-whatsapp"/></svg> Book Free Demo</a>
+  </div>
+
+  <!-- ===================== SCRIPTS ===================== -->
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const nav = document.getElementById('nav');
+    const onScroll = () => {
+      const navBar = nav.querySelector('nav');
+      if (window.scrollY > 30) { navBar.classList.add('shadow-2xl','shadow-black/40'); navBar.style.background='rgba(16,15,28,0.72)'; }
+      else { navBar.classList.remove('shadow-2xl','shadow-black/40'); navBar.style.background=''; }
+    };
+    window.addEventListener('scroll', onScroll, { passive:true }); onScroll();
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    const animateCount = (el) => {
+      const target = parseFloat(el.dataset.count);
+      const decimals = parseInt(el.dataset.decimals || '0', 10);
+      const suffix = el.dataset.suffix || '';
+      const prefix = el.dataset.prefix || '';
+      const dur = 1600; const start = performance.now();
+      const ease = t => 1 - Math.pow(1 - t, 3);
+      const fmt = v => decimals ? v.toFixed(decimals) : Math.round(v).toLocaleString('en-IN');
+      const tick = (now) => {
+        const p = Math.min((now - start) / dur, 1);
+        el.textContent = prefix + fmt(target * ease(p)) + suffix;
+        if (p < 1) requestAnimationFrame(tick); else el.textContent = prefix + fmt(target) + suffix;
+      };
+      requestAnimationFrame(tick);
+    };
+    const countIO = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { animateCount(e.target); countIO.unobserve(e.target); } });
+    }, { threshold: 0.6 });
+    document.querySelectorAll('[data-count]').forEach(el => countIO.observe(el));
+
+    document.querySelectorAll('.faq-toggle').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.faq-item');
+        const isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+        if (!isOpen) item.classList.add('open');
+      });
+    });
+
+    const heroBlobs = document.querySelectorAll('#top .blob');
+    if (window.matchMedia('(pointer:fine)').matches) {
+      window.addEventListener('pointermove', (e) => {
+        const x = (e.clientX / window.innerWidth - 0.5);
+        const y = (e.clientY / window.innerHeight - 0.5);
+        heroBlobs.forEach((b, i) => { const depth = (i + 1) * 14; b.style.transform = `translate(${x*depth}px, ${y*depth}px)`; });
+      });
+      document.querySelectorAll('.card-hover').forEach(card => {
+        card.addEventListener('pointermove', (e) => {
+          const r = card.getBoundingClientRect();
+          const px = (e.clientX - r.left) / r.width - 0.5;
+          const py = (e.clientY - r.top) / r.height - 0.5;
+          card.style.transform = `translateY(-8px) rotateX(${-py*4}deg) rotateY(${px*4}deg)`;
+        });
+        card.addEventListener('pointerleave', () => { card.style.transform = ''; });
+        card.style.transformStyle = 'preserve-3d';
+      });
+    }
+  </script>
+</body>
+</html>
